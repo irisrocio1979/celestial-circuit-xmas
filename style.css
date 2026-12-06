@@ -1,0 +1,62 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #020813;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#celestialCanvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Ocultar cursor tras inactividad (manejado por JS) */
+body.idle {
+    cursor: none;
+}
+
+/* Panel de Control Minimalista */
+#controlPanel {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(2, 8, 19, 0.85);
+    border: 1px solid #00f3ff;
+    padding: 15px;
+    border-radius: 8px;
+    color: #00f3ff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: opacity 0.3s;
+    z-index: 10;
+}
+
+#controlPanel.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#controlPanel input,
+#controlPanel button {
+    background: #0a2540;
+    border: 1px solid #00f3ff;
+    color: #70e1f5;
+    padding: 5px;
+    outline: none;
+}
+
+#controlPanel button:hover {
+    background: #00f3ff;
+    color: #020813;
+    cursor: pointer;
+}
